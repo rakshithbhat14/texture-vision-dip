@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Data that can be re-created from the Kaggle download (bundled subset stays in git)
+data/raw/
+outputs/session_*.csv
+
+# Runtime artefacts that should not bloat the repo
+*.log
+.DS_Store
+Thumbs.db
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Model artefacts are committed on purpose (bundled demo model) - do not ignore models/

@@ -1,0 +1,568 @@
+{
+  "selected_model": "random_forest",
+  "models": {
+    "random_forest": {
+      "accuracy": 0.95,
+      "precision_macro": 0.952020202020202,
+      "recall_macro": 0.95,
+      "f1_macro": 0.949874686716792,
+      "precision_weighted": 0.9520202020202021,
+      "recall_weighted": 0.95,
+      "f1_weighted": 0.949874686716792,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "per_class_report": {
+        "Adenium_species": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 10.0
+        },
+        "Anacardium_occidentale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "Artocarpus_heterophyllus": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1-score": 0.8421052631578947,
+          "support": 10.0
+        },
+        "Carica_papaya": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "Dipterocarpus_alatus": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "Ficus_microcarpa": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Musa": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Veitchia_merrilli": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "accuracy": 0.95,
+        "macro avg": {
+          "precision": 0.952020202020202,
+          "recall": 0.95,
+          "f1-score": 0.949874686716792,
+          "support": 80.0
+        },
+        "weighted avg": {
+          "precision": 0.9520202020202021,
+          "recall": 0.95,
+          "f1-score": 0.949874686716792,
+          "support": 80.0
+        }
+      },
+      "predict_time_s": 0.032651287999669876,
+      "fit_time_s": 0.4144945180000832,
+      "train_size": 240,
+      "test_size": 80,
+      "cv_f1_macro_mean": 0.9286147186147187,
+      "cv_f1_macro_std": 0.028749290007924345
+    },
+    "knn": {
+      "accuracy": 0.925,
+      "precision_macro": 0.9359265734265734,
+      "recall_macro": 0.925,
+      "f1_macro": 0.9270227198430859,
+      "precision_weighted": 0.9359265734265734,
+      "recall_weighted": 0.925,
+      "f1_weighted": 0.9270227198430859,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "per_class_report": {
+        "Adenium_species": {
+          "precision": 0.7692307692307693,
+          "recall": 1.0,
+          "f1-score": 0.8695652173913043,
+          "support": 10.0
+        },
+        "Anacardium_occidentale": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Artocarpus_heterophyllus": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Carica_papaya": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Dipterocarpus_alatus": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 10.0
+        },
+        "Ficus_microcarpa": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "Musa": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Veitchia_merrilli": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "accuracy": 0.925,
+        "macro avg": {
+          "precision": 0.9359265734265734,
+          "recall": 0.925,
+          "f1-score": 0.9270227198430859,
+          "support": 80.0
+        },
+        "weighted avg": {
+          "precision": 0.9359265734265734,
+          "recall": 0.925,
+          "f1-score": 0.9270227198430859,
+          "support": 80.0
+        }
+      },
+      "predict_time_s": 0.018518022000080236,
+      "fit_time_s": 0.0012568150000333844,
+      "train_size": 240,
+      "test_size": 80,
+      "cv_f1_macro_mean": 0.9294247419247419,
+      "cv_f1_macro_std": 0.021678248147017465
+    },
+    "svm": {
+      "accuracy": 0.9375,
+      "precision_macro": 0.9397727272727272,
+      "recall_macro": 0.9375,
+      "f1_macro": 0.937437343358396,
+      "precision_weighted": 0.9397727272727273,
+      "recall_weighted": 0.9375,
+      "f1_weighted": 0.937437343358396,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "per_class_report": {
+        "Adenium_species": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 10.0
+        },
+        "Anacardium_occidentale": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "Artocarpus_heterophyllus": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "Carica_papaya": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Dipterocarpus_alatus": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "Ficus_microcarpa": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "Musa": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "Veitchia_merrilli": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 10.0
+        },
+        "accuracy": 0.9375,
+        "macro avg": {
+          "precision": 0.9397727272727272,
+          "recall": 0.9375,
+          "f1-score": 0.937437343358396,
+          "support": 80.0
+        },
+        "weighted avg": {
+          "precision": 0.9397727272727273,
+          "recall": 0.9375,
+          "f1-score": 0.937437343358396,
+          "support": 80.0
+        }
+      },
+      "predict_time_s": 0.0010846140003195615,
+      "fit_time_s": 0.013704840000173135,
+      "train_size": 240,
+      "test_size": 80,
+      "cv_f1_macro_mean": 0.9709623709623709,
+      "cv_f1_macro_std": 0.0308600080465528
+    }
+  },
+  "label_names": [
+    "Adenium_species",
+    "Anacardium_occidentale",
+    "Artocarpus_heterophyllus",
+    "Carica_papaya",
+    "Dipterocarpus_alatus",
+    "Ficus_microcarpa",
+    "Musa",
+    "Veitchia_merrilli"
+  ],
+  "n_features": 68,
+  "n_classes": 8,
+  "train_total_time_s": 3.5019431769997027,
+  "feature_names": [
+    "glcm_contrast",
+    "glcm_dissimilarity",
+    "glcm_homogeneity",
+    "glcm_ASM",
+    "glcm_correlation",
+    "glcm_entropy",
+    "lbp_0",
+    "lbp_1",
+    "lbp_2",
+    "lbp_3",
+    "lbp_4",
+    "lbp_5",
+    "lbp_6",
+    "lbp_7",
+    "lbp_8",
+    "lbp_9",
+    "lbp_10",
+    "lbp_11",
+    "lbp_12",
+    "lbp_13",
+    "lbp_14",
+    "lbp_15",
+    "lbp_16",
+    "lbp_17",
+    "lbp_18",
+    "lbp_19",
+    "lbp_20",
+    "lbp_21",
+    "lbp_22",
+    "lbp_23",
+    "lbp_24",
+    "lbp_25",
+    "wavelet_LH1_energy",
+    "wavelet_HL1_energy",
+    "wavelet_HH1_energy",
+    "wavelet_LH2_energy",
+    "wavelet_HL2_energy",
+    "wavelet_HH2_energy",
+    "color_R_mean",
+    "color_R_std",
+    "color_R_skew",
+    "color_G_mean",
+    "color_G_std",
+    "color_G_skew",
+    "color_B_mean",
+    "color_B_std",
+    "color_B_skew",
+    "color_H_mean",
+    "color_H_std",
+    "color_H_skew",
+    "color_S_mean",
+    "color_S_std",
+    "color_S_skew",
+    "color_V_mean",
+    "color_V_std",
+    "color_V_skew",
+    "shape_area_ratio",
+    "shape_perimeter_norm",
+    "shape_circularity",
+    "shape_extent",
+    "shape_solidity",
+    "shape_aspect_ratio",
+    "shape_hu1",
+    "shape_hu2",
+    "shape_hu3",
+    "shape_hu4",
+    "shape_hu5",
+    "shape_hu6"
+  ]
+}

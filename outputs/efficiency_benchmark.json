@@ -1,0 +1,156 @@
+{
+  "benchmark": [
+    {
+      "stage": "Feature extraction (Stage 5)",
+      "ms_per_image": 40.97
+    },
+    {
+      "stage": "CLAHE (Stage 2)",
+      "ms_per_image": 4.63
+    },
+    {
+      "stage": "Non-local means denoise (Stage 2)",
+      "ms_per_image": 150.86
+    },
+    {
+      "stage": "FFT spectrum (Stage 3)",
+      "ms_per_image": 8.7
+    },
+    {
+      "stage": "JPEG encode q=50 (Stage 3)",
+      "ms_per_image": 2.73
+    },
+    {
+      "stage": "Otsu threshold (Stage 4)",
+      "ms_per_image": 0.27
+    },
+    {
+      "stage": "Canny edges (Stage 4)",
+      "ms_per_image": 0.61
+    },
+    {
+      "stage": "Morphology close (Stage 4)",
+      "ms_per_image": 0.42
+    },
+    {
+      "stage": "Foreground segmentation (Stages 2-4)",
+      "ms_per_image": 0.48
+    }
+  ],
+  "enhancement_quality": [
+    {
+      "operation": "Histogram equalisation",
+      "MSE": 288.399,
+      "PSNR (dB)": 23.531,
+      "SSIM": 0.9097,
+      "Entropy (orig -> proc)": "7.784 -> 7.633",
+      "RMS contrast (orig -> proc)": "59.17 -> 73.38"
+    },
+    {
+      "operation": "CLAHE",
+      "MSE": 1061.099,
+      "PSNR (dB)": 17.873,
+      "SSIM": 0.8257,
+      "Entropy (orig -> proc)": "7.784 -> 7.858",
+      "RMS contrast (orig -> proc)": "59.17 -> 60.82"
+    },
+    {
+      "operation": "Unsharp mask",
+      "MSE": 329.781,
+      "PSNR (dB)": 22.949,
+      "SSIM": 0.8281,
+      "Entropy (orig -> proc)": "7.784 -> 7.854",
+      "RMS contrast (orig -> proc)": "59.17 -> 67.09"
+    },
+    {
+      "operation": "Non-local means",
+      "MSE": 130.338,
+      "PSNR (dB)": 26.98,
+      "SSIM": 0.746,
+      "Entropy (orig -> proc)": "7.784 -> 7.599",
+      "RMS contrast (orig -> proc)": "59.17 -> 57.58"
+    },
+    {
+      "operation": "Median blur",
+      "MSE": 161.829,
+      "PSNR (dB)": 26.04,
+      "SSIM": 0.7389,
+      "Entropy (orig -> proc)": "7.784 -> 7.729",
+      "RMS contrast (orig -> proc)": "59.17 -> 57.60"
+    }
+  ],
+  "unseen_metrics": {
+    "accuracy": 0.95,
+    "precision_macro": 0.952020202020202,
+    "recall_macro": 0.95,
+    "f1_macro": 0.949874686716792,
+    "precision_weighted": 0.9520202020202021,
+    "recall_weighted": 0.95,
+    "f1_weighted": 0.949874686716792,
+    "per_class_report": {
+      "Adenium_species": {
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1-score": 0.9523809523809523,
+        "support": 10.0
+      },
+      "Anacardium_occidentale": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Artocarpus_heterophyllus": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "f1-score": 0.8421052631578947,
+        "support": 10.0
+      },
+      "Carica_papaya": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Dipterocarpus_alatus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Ficus_microcarpa": {
+        "precision": 0.8181818181818182,
+        "recall": 0.9,
+        "f1-score": 0.8571428571428571,
+        "support": 10.0
+      },
+      "Musa": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 10.0
+      },
+      "Veitchia_merrilli": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "accuracy": 0.95,
+      "macro avg": {
+        "precision": 0.952020202020202,
+        "recall": 0.95,
+        "f1-score": 0.949874686716792,
+        "support": 80.0
+      },
+      "weighted avg": {
+        "precision": 0.9520202020202021,
+        "recall": 0.95,
+        "f1-score": 0.949874686716792,
+        "support": 80.0
+      }
+    },
+    "predict_time_s": 0.03368081799999345,
+    "predict_ms_per_image": 0.42101022499991814
+  }
+}

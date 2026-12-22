@@ -69,6 +69,20 @@ texture-vision-dip/
 
 ## 4. How to run — step by step
 
+### 4.0 Publish this repository to GitHub (first time)
+
+```bash
+cd texture-vision-dip
+
+# 1. create an empty repository named texture-vision-dip on https://github.com/new
+#    (do NOT initialise it with a README)
+
+# 2. connect and push (paste your username; HTTPS will ask for your password
+#    - use a Personal Access Token: github.com/settings/tokens)
+git remote add origin https://github.com/<your-username>/texture-vision-dip.git
+git push -u origin main
+```
+
 ### 4.1 Setup (one time)
 
 ```bash

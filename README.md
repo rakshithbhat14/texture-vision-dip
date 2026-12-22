@@ -164,6 +164,16 @@ evaluation (per-class F1, efficiency benchmark, limitations) is in
 4. First deploy takes ~5 minutes (installs `requirements.txt`, retrains nothing —
    the bundled model is used).
 
+### GitHub Pages — publish the demo/showcase site (zero setup)
+
+The `docs/` folder contains a static project-demo site (workflow, results,
+figures, screenshots of the running dashboard). After pushing to GitHub:
+
+1. Repo → **Settings → Pages**.
+2. Source: **Deploy from a branch** → branch `main`, folder **`/docs`** → Save.
+3. Your demo page goes live at
+   `https://<your-username>.github.io/texture-vision-dip/` in ~1 minute.
+
 ### Hugging Face Spaces (alternative free host)
 
 1. Create a Space → SDK **Streamlit**.

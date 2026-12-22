@@ -19,4 +19,7 @@ Thumbs.db
 # Notebooks checkpoints
 .ipynb_checkpoints/
 
+# ZCode Sites deployment stage (regenerable; .zcode-site.json links this machine to the site)
+.zcode-site/
+
 # Model artefacts are committed on purpose (bundled demo model) - do not ignore models/

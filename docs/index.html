@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextureVision — AI-Based Intelligent Image Processing & Analysis System · DSC4019 Mini Project</title>
+<meta name="description" content="DSC4019 Digital Image Processing mini project: an integrated image-processing and texture-classification platform built on the BARKVN50 Kaggle dataset (student ID 20262DSC0027).">
+<style>
+  :root{
+    --blue:#2563eb; --blue-dark:#1e40af; --ink:#0f172a; --muted:#475569;
+    --bg:#f8fafc; --card:#ffffff; --line:#e2e8f0; --green:#10b981; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6}
+  img{max-width:100%; height:auto; display:block}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 clamp(1rem,4vw,2rem)}
+
+  header.hero{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%); color:#fff; padding:clamp(3rem,7vw,4.5rem) 0 clamp(2.5rem,6vw,3.5rem)}
+  header.hero h1{font-size:clamp(1.7rem,5vw,2.9rem); line-height:1.15; letter-spacing:-.02em}
+  header.hero p.sub{font-size:clamp(1rem,2.4vw,1.2rem); opacity:.92; margin-top:.9rem; max-width:46rem}
+  .badges{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem}
+  .badge{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:.32rem .9rem; font-size:.82rem}
+  .badges a.badge{color:#fff; text-decoration:none}
+  .badges a.badge:hover{background:rgba(255,255,255,.3)}
+
+  section{padding:clamp(2.4rem,5vw,3.6rem) 0}
+  section h2{font-size:clamp(1.35rem,3.4vw,1.9rem); margin-bottom:.4rem}
+  section p.lead{color:var(--muted); max-width:52rem; margin-bottom:1.6rem}
+  .kicker{color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.78rem}
+
+  .metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:1.6rem}
+  .metric{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem; box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  .metric .v{font-size:clamp(1.4rem,3.4vw,1.9rem); font-weight:800; color:var(--blue)}
+  .metric .l{font-size:.8rem; color:var(--muted); margin-top:.2rem}
+
+  .stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem}
+  .stage{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:12px; padding:1.1rem 1.2rem}
+  .stage .n{font-size:.75rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:.08em}
+  .stage h3{font-size:1.02rem; margin:.25rem 0 .35rem}
+  .stage p{font-size:.87rem; color:var(--muted)}
+
+  .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem}
+  .shot{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 4px rgba(15,23,42,.08)}
+  .shot img{width:100%}
+  .shot figcaption{padding:.7rem 1rem; font-size:.85rem; color:var(--muted)}
+
+  .figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.2rem; align-items:start}
+  .fig{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem}
+  .fig img{width:100%; border-radius:8px}
+  .fig figcaption{font-size:.82rem; color:var(--muted); margin-top:.6rem; text-align:center}
+
+  table{width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; font-size:.92rem}
+  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px}
+  th,td{padding:.7rem .9rem; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap}
+  th{background:#eff6ff; color:var(--blue-dark); font-size:.82rem; text-transform:uppercase; letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td.hl{font-weight:700; color:var(--blue)}
+
+  pre{background:#0f172a; color:#e2e8f0; border-radius:12px; padding:1.1rem 1.3rem; overflow-x:auto; font-size:.88rem; line-height:1.55}
+  pre code{font-family:'JetBrains Mono',Consolas,Menlo,monospace}
+
+  .cols2{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:start}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.3rem 1.4rem}
+  .card h3{margin-bottom:.7rem}
+  .card ul{padding-left:1.1rem; color:var(--muted); font-size:.92rem}
+  .card li{margin:.35rem 0}
+
+  footer{background:var(--ink); color:#94a3b8; padding:2.2rem 0; font-size:.85rem}
+  footer a{color:#93c5fd}
+
+  @media (max-width:640px){
+    .cols2{grid-template-columns:1fr}
+    th,td{padding:.55rem .6rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker" style="color:#bfdbfe">DSC4019 · Digital Image Processing · Mini Project</p>
+    <h1>🔬 TextureVision — AI-Based Intelligent Image Processing &amp; Analysis System</h1>
+    <p class="sub">One integrated platform that walks a texture image through the complete
+    end-to-end workflow — acquisition, enhancement, frequency analysis, segmentation,
+    feature extraction, AI classification, evaluation and result export — with a
+    Streamlit dashboard interface.</p>
+    <div class="badges">
+      <span class="badge">🎓 Student ID 20262DSC0027</span>
+      <span class="badge">📚 Domain: texture images</span>
+      <a class="badge" href="https://www.kaggle.com/datasets/saurabhshahane/barkvn50" target="_blank" rel="noopener">📦 Kaggle: BARKVN50 bark textures</a>
+      <span class="badge">🐍 Python · OpenCV · scikit-learn · Streamlit</span>
+    </div>
+  </div>
+</header>
+
+<section id="results">
+  <div class="wrap">
+    <p class="kicker">Headline results</p>
+    <h2>95.0% accuracy on unseen bark textures</h2>
+    <p class="lead">The best of three trained models (Random&nbsp;Forest, SVM-RBF, k-NN) is
+    persisted and served for live prediction inside the dashboard. Evaluation uses a
+    stratified 25% held-out split (80 unseen images) plus 5-fold cross-validation.</p>
+    <div class="metrics">
+      <div class="metric"><div class="v">95.0%</div><div class="l">Test accuracy (unseen data)</div></div>
+      <div class="metric"><div class="v">0.950</div><div class="l">F1 score (macro)</div></div>
+      <div class="metric"><div class="v">0.929 ± 0.029</div><div class="l">5-fold cross-validated F1</div></div>
+      <div class="metric"><div class="v">0.42 ms</div><div class="l">Inference per image</div></div>
+      <div class="metric"><div class="v">68</div><div class="l">Engineered features per image</div></div>
+      <div class="metric"><div class="v">8 × 40</div><div class="l">Classes × images in bundled dataset</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="background:#eef2ff">
+  <div class="wrap">
+    <p class="kicker">The integrated dashboard</p>
+    <h2>Eight workflow stages in one Streamlit app</h2>
+    <p class="lead">Every stage shares the same uploaded image (one common input &
+    visualization workflow), and every operation is logged to a session-export CSV.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/shot_home.png" alt="Home page of the TextureVision dashboard"><figcaption><b>Home</b> — project overview, stage map and headline figures</figcaption></figure>
+      <figure class="shot"><img src="img/shot_freq.png" alt="Frequency analysis page with FFT spectrum and wavelet bands"><figcaption><b>Stage 3</b> — FFT spectrum, Gaussian/Butterworth filters, wavelet sub-bands, JPEG rate–distortion demo</figcaption></figure>
+      <figure class="shot"><img src="img/seg_page.png" alt="Segmentation page with thresholds, edges and morphology"><figcaption><b>Stage 4</b> — Otsu/adaptive thresholds, Canny/Sobel/Prewitt/Laplacian edges, morphology, watershed</figcaption></figure>
+      <figure class="shot"><img src="img/shot_feat.png" alt="Feature extraction page with GLCM, LBP and colour descriptors"><figcaption><b>Stage 5</b> — GLCM properties, LBP histogram, wavelet energies, colour &amp; shape descriptors (68 features)</figcaption></figure>
+      <figure class="shot"><img src="img/classify2.png" alt="Classification page predicting Musa bark texture"><figcaption><b>Stage 6</b> — live prediction with probability ranking and model card</figcaption></figure>
+      <figure class="shot"><img src="img/shot_eval.png" alt="Evaluation dashboard with confusion matrix and benchmarks"><figcaption><b>Stage 7–8</b> — evaluation dashboard: confusion matrix, baselines, per-stage efficiency benchmark</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <p class="kicker">End-to-end workflow</p>
+    <h2>What each stage implements</h2>
+    <p class="lead">Each stage is an isolated, reusable module under <code>src/</code> — connected through agreed function inputs/outputs, exactly as the assignment brief requires.</p>
+    <div class="stages">
+      <div class="stage"><div class="n">Stage 1 · acquisition.py</div><h3>Image acquisition &amp; validation</h3><p>Upload/read; validates file type, dimensions, colour channels; shared input for every stage; statistics (mean, std, entropy).</p></div>
+      <div class="stage"><div class="n">Stage 2 · enhancement.py</div><h3>Preprocessing &amp; enhancement</h3><p>Resize, RGB/gray/HSV, histogram equalisation, CLAHE, gamma/log transforms, Gaussian/median/bilateral/NLM denoising, unsharp &amp; Laplacian sharpening.</p></div>
+      <div class="stage"><div class="n">Stage 3 · frequency.py</div><h3>Frequency analysis &amp; compression</h3><p>2-D DFT/FFT log-magnitude spectrum; ideal/Gaussian/Butterworth low- &amp; high-pass; wavelet DWT, denoising, compression; JPEG rate–distortion.</p></div>
+      <div class="stage"><div class="n">Stage 4 · segmentation.py</div><h3>Segmentation &amp; morphology</h3><p>Otsu/adaptive/fixed thresholding; Canny/Sobel/Prewitt/Laplacian edges; 7 morphological ops; connected components; marker-based watershed.</p></div>
+      <div class="stage"><div class="n">Stage 5 · features.py</div><h3>Shape · texture · colour features</h3><p>GLCM (6 properties, 4 orientations), uniform LBP histogram, wavelet energies, RGB/HSV colour moments, contour stats + Hu moments.</p></div>
+      <div class="stage"><div class="n">Stage 6 · classifier.py</div><h3>Intelligent analytics</h3><p>Feature-based classifier: Random Forest vs SVM-RBF vs k-NN, 5-fold CV, best model persisted (joblib) for live prediction.</p></div>
+      <div class="stage"><div class="n">Stage 7 · app.py</div><h3>Integration &amp; interface</h3><p>Streamlit dashboard wiring all modules together + session result export (CSV).</p></div>
+      <div class="stage"><div class="n">Stage 8 · evaluate.py</div><h3>Final evaluation</h3><p>Unseen-data metrics, baseline comparison, ms/image efficiency benchmark of every stage, documented limitations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="models" style="background:#eef2ff">
+  <div class="wrap">
+    <p class="kicker">Evaluation metrics</p>
+    <h2>Model comparison &amp; quality metrics</h2>
+    <p class="lead">Classification: accuracy, precision/recall/F1 (macro &amp; weighted), confusion
+    matrix, cross-validation. Image quality: MSE, PSNR, SSIM, entropy. Efficiency:
+    training/inference times and a per-stage ms/image benchmark.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Model</th><th>Test accuracy</th><th>F1 macro</th><th>F1 weighted</th><th>5-fold CV F1</th><th>Fit time</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">Random Forest (selected)</td><td class="hl">0.950</td><td class="hl">0.950</td><td class="hl">0.950</td><td>0.929 ± 0.029</td><td>0.41 s</td></tr>
+          <tr><td>SVM-RBF</td><td>0.938</td><td>0.937</td><td>0.937</td><td class="hl">0.971 ± 0.031</td><td>0.01 s</td></tr>
+          <tr><td>k-NN (k=5)</td><td>0.925</td><td>0.927</td><td>0.927</td><td>0.929 ± 0.022</td><td>&lt;0.01 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figs" style="margin-top:1.6rem">
+      <figure class="fig"><img src="img/confusion_matrix.png" alt="Confusion matrix of the selected model"><figcaption>Confusion matrix — Random Forest on the 80-image unseen test set</figcaption></figure>
+      <figure class="fig"><img src="img/model_comparison.png" alt="Bar chart comparing the three models"><figcaption>Baseline comparison: accuracy and macro/weighted F1</figcaption></figure>
+      <figure class="fig"><img src="img/feature_importance.png" alt="Top-20 feature importances"><figcaption>Feature importance — texture descriptors dominate</figcaption></figure>
+      <figure class="fig"><img src="img/class_distribution.png" alt="Images per class"><figcaption>Bundled dataset: 8 classes × 40 images</figcaption></figure>
+    </div>
+    <div class="tablewrap" style="margin-top:1.6rem">
+      <table>
+        <thead><tr><th>Efficiency benchmark</th><th>ms / image</th></tr></thead>
+        <tbody>
+          <tr><td>Feature extraction (GLCM + LBP + wavelet + colour + shape)</td><td>40.97</td></tr>
+          <tr><td>Non-local means denoising</td><td>150.86</td></tr>
+          <tr><td>FFT spectrum</td><td>8.70</td></tr>
+          <tr><td>CLAHE</td><td>4.63</td></tr>
+          <tr><td>JPEG encode (q=50)</td><td>2.73</td></tr>
+          <tr><td>Canny edges</td><td>0.61</td></tr>
+          <tr><td>Otsu thresholding</td><td>0.27</td></tr>
+          <tr><td>Model inference (prediction)</td><td>0.42</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="dataset">
+  <div class="wrap">
+    <p class="kicker">Dataset</p>
+    <h2>BARKVN50 — bark texture image classification</h2>
+    <div class="cols2" style="margin-top:1.4rem">
+      <div class="card">
+        <h3>📦 Data</h3>
+        <ul>
+          <li><b>Source:</b> <a href="https://www.kaggle.com/datasets/saurabhshahane/barkvn50" target="_blank" rel="noopener">saurabhshahane/barkvn50 on Kaggle</a> (CC-BY-SA 4.0) — assignment search: <i>texture images</i></li>
+          <li><b>Raw:</b> 50 tree-species classes, 5,578 bark texture photos</li>
+          <li><b>Bundled subset:</b> 8 largest classes × 40 images (320 images, max side 512 px) shipped with the repo</li>
+          <li><b>Classes:</b> Anacardium occidentale, Carica papaya, Dipterocarpus alatus, Veitchia merrilli, Ficus microcarpa, Adenium species, Artocarpus heterophyllus, Musa</li>
+          <li>Rebuild any subset with <code>prepare_dataset.py --n-classes --per-class</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧰 Tech stack</h3>
+        <ul>
+          <li><b>Core:</b> Python 3.10+, OpenCV, NumPy, pandas, Matplotlib, seaborn</li>
+          <li><b>Frequency:</b> NumPy FFT + PyWavelets (DWT)</li>
+          <li><b>Features &amp; ML:</b> scikit-image (GLCM, LBP), scikit-learn (pipelines, CV, metrics)</li>
+          <li><b>Interface:</b> Streamlit dashboard, joblib model persistence</li>
+          <li><b>Testing:</b> end-to-end smoke test of all 8 stages (<code>tests/test_pipeline.py</code>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="run" style="background:#eef2ff">
+  <div class="wrap">
+    <p class="kicker">Run it yourself</p>
+    <h2>Three commands</h2>
+    <pre><code># 1 · clone &amp; install
+pip install -r requirements.txt
+
+# 2 · (optional) retrain — a trained model is already bundled
+python train.py
+
+# 3 · launch the integrated dashboard
+streamlit run app.py          # → http://localhost:8501</code></pre>
+    <p class="lead" style="margin-top:1rem">Full step-by-step guide (dataset download, subset
+    curation, evaluation, deployment to Streamlit Community Cloud) is in the repository
+    <b>README.md</b>. The trained model, labels and metrics are committed under
+    <code>models/</code>, so the dashboard works immediately after cloning.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>TextureVision</b> — DSC4019 Digital Image Processing mini project · student ID 20262DSC0027 ·
+    dataset © BARKVN50 authors (CC-BY-SA 4.0) · built with Python, OpenCV, scikit-learn &amp; Streamlit.
+  </div>
+</footer>
+
+</body>
+</html>

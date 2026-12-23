@@ -502,6 +502,8 @@ elif key == "features":
         st.markdown("### LBP histogram (uniform, P=24, R=3)")
         fig, ax = plt.subplots(figsize=(8, 3), constrained_layout=True)
         ax.bar(range(len(lb)), [v for _, v in lb], color="#2563eb")
+        
+
         ax.set_xlabel("LBP uniform bin")
         ax.set_ylabel("Frequency")
         render_fig(fig)

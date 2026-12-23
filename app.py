@@ -501,20 +501,16 @@ elif key == "features":
 
         st.markdown("### LBP histogram (uniform, P=24, R=3)")
         fig, ax = plt.subplots(figsize=(8, 3), constrained_layout=True)
-        import numpy as np
-
-        if isinstance(lb, dict):
-            lb_values = [float(v) for v in lb.values()]
-        else:
-            lb_seq = list(lb)
-            if lb_seq and isinstance(lb_seq[0], (tuple, list, np.ndarray)):
-                lb_values = [float(item[1]) for item in lb_seq]
-            else:
-                lb_values = [float(v) for v in np.asarray(lb_seq).ravel()] 
-
-ax.bar(range(len(lb_values)), lb_values, color="#2563eb")
-
-        
+        lb_values = (
+            [float(v) for v in lb.values()]
+            if isinstance(lb, dict)
+            else (
+                [float(item[1]) for item in lb]
+                if (len(lb) > 0 and isinstance(lb[0], (tuple, list, np.ndarray)))
+                else [float(v) for v in np.asarray(lb).ravel()]
+            )
+        )
+        ax.bar(range(len(lb_values)), lb_values, color="#2563eb")
 
         ax.set_xlabel("LBP uniform bin")
         ax.set_ylabel("Frequency")

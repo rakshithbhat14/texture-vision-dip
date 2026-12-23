@@ -501,16 +501,30 @@ elif key == "features":
 
         st.markdown("### LBP histogram (uniform, P=24, R=3)")
         fig, ax = plt.subplots(figsize=(8, 3), constrained_layout=True)
-        lb_values = (
-            [float(v) for v in lb.values()]
-            if isinstance(lb, dict)
-            else (
-                [float(item[1]) for item in lb]
-                if (len(lb) > 0 and isinstance(lb[0], (tuple, list, np.ndarray)))
-                else [float(v) for v in np.asarray(lb).ravel()]
-            )
-        )
-        ax.bar(range(len(lb_values)), lb_values, color="#2563eb")
+        import pandas as pd
+        if isinstance(lb, pd.DataFrame):
+            if lb.empty:
+                lb_values = []
+            elif lb.shape[1] >= 2:
+                lb_values = pd.to_numeric(lb.iloc[:, 1], errors="coerce").dropna().tolist()
+            else:
+                lb_values = pd.to_numeric(lb.iloc[:, 0], errors="coerce").dropna().tolist()
+        elif isinstance(lb, pd.Series):
+            lb_values = pd.to_numeric(lb, errors="coerce").dropna().tolist()
+        elif isinstance(lb, dict):
+            lb_values = [float(v) for v in lb.values()]
+        elif lb is None:
+            lb_values = []
+        else:
+            lb_seq = list(lb)
+            if lb_seq and isinstance(lb_seq[0], (tuple, list, np.ndarray)):
+                lb_values = [float(item[1]) for item in lb_seq if len(item) >= 2]
+            else:
+                lb_values = [float(v) for v in np.asarray(lb_seq).ravel()]
+        if lb_values:
+            ax.bar(range(len(lb_values)), lb_values, color="#2563eb")
+        else:
+            ax.text(0.5, 0.5, "No LBP histogram data", ha="center", va="center")
 
         ax.set_xlabel("LBP uniform bin")
         ax.set_ylabel("Frequency")

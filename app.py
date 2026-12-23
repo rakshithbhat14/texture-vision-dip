@@ -123,10 +123,10 @@ def common_image_picker() -> None:
         st.session_state["img_name"] = name
         left, right = st.columns([1, 1])
         with left:
-            st.image(bgr_to_rgb(img), caption=f"Source: {name}", use_container_width=True)
+            st.image(bgr_to_rgb(img), caption=f"Source: {name}", width='stretch')
         with right:
             st.dataframe(pd.DataFrame([image_summary(img)]).T.rename(columns={0: "Value"}).astype(str),
-                         use_container_width=True, height=220)
+                         width='stretch', height=220)
 
 
 def stage_header(num: int, title: str, subtitle: str):
@@ -205,15 +205,15 @@ one application — use the sidebar to walk through the stages in order:
     with c1:
         if os.path.isfile(os.path.join(FIGURES_DIR, "class_distribution.png")):
             st.image(os.path.join(FIGURES_DIR, "class_distribution.png"),
-                     caption="Bundled dataset (8 classes × 40 images)", use_container_width=True)
+                     caption="Bundled dataset (8 classes × 40 images)", width='stretch')
     with c2:
         if os.path.isfile(os.path.join(FIGURES_DIR, "model_comparison.png")):
             st.image(os.path.join(FIGURES_DIR, "model_comparison.png"),
-                     caption="Model comparison on the test set", use_container_width=True)
+                     caption="Model comparison on the test set", width='stretch')
     with c3:
         if os.path.isfile(os.path.join(FIGURES_DIR, "confusion_matrix.png")):
             st.image(os.path.join(FIGURES_DIR, "confusion_matrix.png"),
-                     caption="Confusion matrix (selected model)", use_container_width=True)
+                     caption="Confusion matrix (selected model)", width='stretch')
 
     st.markdown("### Quick start")
     st.code("pip install -r requirements.txt\nstreamlit run app.py", language="bash")
@@ -233,10 +233,10 @@ elif key == "acquisition":
         st.markdown("### Colour channels & grayscale")
         r = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         c1, c2, c3, c4 = st.columns(4)
-        c1.image(r[..., 0], caption="R channel", use_container_width=True)
-        c2.image(r[..., 1], caption="G channel", use_container_width=True)
-        c3.image(r[..., 2], caption="B channel", use_container_width=True)
-        c4.image(gray, caption="Grayscale", use_container_width=True)
+        c1.image(r[..., 0], caption="R channel", width='stretch')
+        c2.image(r[..., 1], caption="G channel", width='stretch')
+        c3.image(r[..., 2], caption="B channel", width='stretch')
+        c4.image(gray, caption="Grayscale", width='stretch')
 
         st.markdown("### Intensity histogram")
         fig, ax = plt.subplots(figsize=(7, 3.2), constrained_layout=True)
@@ -284,7 +284,7 @@ elif key == "enhancement":
                 proc = fn(current, **kwargs_map.get(op, {})) if op in kwargs_map else fn(current)
                 q = quality_report(img, proc)
                 with cols[i % 3]:
-                    st.image(bgr_to_rgb(proc), caption=op, use_container_width=True)
+                    st.image(bgr_to_rgb(proc), caption=op, width='stretch')
                     st.caption(f"MSE {q['MSE']} · PSNR {q['PSNR (dB)']} dB · SSIM {q['SSIM']}")
                 log_result("2 Enhancement", op, "", f"PSNR {q['PSNR (dB)']} dB, SSIM {q['SSIM']}")
                 current = proc
@@ -292,9 +292,9 @@ elif key == "enhancement":
         resized = cv2.resize(img, (int(w), int(round(img.shape[0] * w / img.shape[1]))))
         hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
         c1, c2, c3 = st.columns(3)
-        c1.image(bgr_to_rgb(resized), caption=f"Resized to width {w}", use_container_width=True)
-        c2.image(hsv[..., 0], caption="HSV - Hue channel", use_container_width=True)
-        c3.image(hsv[..., 2], caption="HSV - Value channel", use_container_width=True)
+        c1.image(bgr_to_rgb(resized), caption=f"Resized to width {w}", width='stretch')
+        c2.image(hsv[..., 0], caption="HSV - Hue channel", width='stretch')
+        c3.image(hsv[..., 2], caption="HSV - Value channel", width='stretch')
 
         st.markdown("### Histogram before vs after equalisation")
         fig, axes = plt.subplots(1, 2, figsize=(10, 3.2), constrained_layout=True, sharey=True)
@@ -314,7 +314,7 @@ elif key == "enhancement":
                 fn = ENHANCEMENT_OPS[op]
                 cur = fn(cur, **kwargs_map.get(op, {})) if op in kwargs_map else fn(cur)
                 rows.append({"operation": op, **quality_report(img, cur)})
-            st.dataframe(pd.DataFrame(rows), use_container_width=True)
+            st.dataframe(pd.DataFrame(rows), width='stretch')
 
 # ============================================================================
 # Stage 3 - Frequency
@@ -331,9 +331,9 @@ elif key == "frequency":
 
         st.markdown("### FFT magnitude spectrum")
         c1, c2 = st.columns(2)
-        c1.image(gray, caption="Original (gray)", use_container_width=True)
+        c1.image(gray, caption="Original (gray)", width='stretch')
         spec = dft_magnitude_spectrum(gray)
-        c2.image(spec, caption="Log-magnitude DFT spectrum (DC centered)", use_container_width=True)
+        c2.image(spec, caption="Log-magnitude DFT spectrum (DC centered)", width='stretch')
         log_result("3 Frequency", "FFT spectrum", "log-magnitude", "")
 
         st.markdown("### Frequency-domain filtering")
@@ -347,9 +347,9 @@ elif key == "frequency":
                 filtered = frequency_filter(gray, kind, radius, order, highpass=hp_flag)
         c1, c2 = st.columns(2)
         c1.image(frequency_filter(gray, kind, radius, order, highpass=False),
-                 caption=f"{kind} low-pass, r={radius}", use_container_width=True)
+                 caption=f"{kind} low-pass, r={radius}", width='stretch')
         c2.image(frequency_filter(gray, kind, radius, order, highpass=True),
-                 caption=f"{kind} high-pass, r={radius}", use_container_width=True)
+                 caption=f"{kind} high-pass, r={radius}", width='stretch')
         log_result("3 Frequency", f"{kind} filter", f"radius={radius}, order={order}", "")
 
         st.markdown("### Wavelet analysis (DWT)")
@@ -361,7 +361,7 @@ elif key == "frequency":
         for band_name, band_img in bands.items():
             if shown % 3 == 0:
                 cols = st.columns(3)
-            cols[shown % 3].image(band_img, caption=band_name, use_container_width=True)
+            cols[shown % 3].image(band_img, caption=band_name, width='stretch')
             shown += 1
 
         t_ratio = st.slider("Wavelet compression: keep strongest % of coefficients",
@@ -370,7 +370,7 @@ elif key == "frequency":
         q = quality_report(gray, comp_img)
         c1, c2 = st.columns(2)
         c1.image(comp_img, caption=f"Wavelet-compressed (kept {kept*100:.1f}%)",
-                 use_container_width=True)
+                 width='stretch')
         c2.metric("PSNR of reconstruction", f"{q['PSNR (dB)']} dB", f"SSIM {q['SSIM']}")
         log_result("3 Frequency", "wavelet compression", f"{wavelet}, L{level}, keep {t_ratio:.2f}",
                    f"PSNR {q['PSNR (dB)']} dB, SSIM {q['SSIM']}")
@@ -388,7 +388,7 @@ elif key == "frequency":
                          "PSNR (dB)": res["psnr_db"]})
             log_result("3 Frequency", "JPEG compress", f"q={quality}",
                        f"{res['compressed_bytes']/1024:.0f} KB, PSNR {res['psnr_db']:.1f} dB")
-        st.dataframe(pd.DataFrame(rows), use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), width='stretch')
         fig, ax = plt.subplots(figsize=(6.5, 3.4), constrained_layout=True)
         ax2 = ax.twinx()
         ax.plot([r["quality"] for r in rows], [r["PSNR (dB)"] for r in rows],
@@ -420,17 +420,17 @@ elif key == "segmentation":
         block = c3.slider("Adaptive block size", 3, 51, 11, 2)
         mask, thr = threshold_image(gray, method, fixed_value=fixed_v, block_size=block)
         c1, c2 = st.columns(2)
-        c1.image(gray, caption="Grayscale", use_container_width=True)
-        c2.image(mask, caption=f"{method} mask (thr={thr:.0f})", use_container_width=True)
+        c1.image(gray, caption="Grayscale", width='stretch')
+        c2.image(mask, caption=f"{method} mask (thr={thr:.0f})", width='stretch')
         log_result("4 Segmentation", f"{method} thresholding", f"thr={thr:.0f}", "")
 
         st.markdown("### Edge detection")
         c1, c2, c3, c4 = st.columns(4)
-        c1.image(canny_edges(gray, 50, 150), caption="Canny", use_container_width=True)
+        c1.image(canny_edges(gray, 50, 150), caption="Canny", width='stretch')
         sob, _ang = sobel_edges(gray)
-        c2.image(sob, caption="Sobel magnitude", use_container_width=True)
-        c3.image(prewitt_edges(gray), caption="Prewitt", use_container_width=True)
-        c4.image(laplacian_edges(gray), caption="Laplacian", use_container_width=True)
+        c2.image(sob, caption="Sobel magnitude", width='stretch')
+        c3.image(prewitt_edges(gray), caption="Prewitt", width='stretch')
+        c4.image(laplacian_edges(gray), caption="Laplacian", width='stretch')
         log_result("4 Segmentation", "Canny/Sobel/Prewitt/Laplacian", "50/150", "")
 
         st.markdown("### Morphological operations")
@@ -440,19 +440,19 @@ elif key == "segmentation":
         iters = c3.slider("Iterations", 1, 5, 1)
         mimg = morphology(mask, op, ksize, "ellipse", iters)
         c1, c2 = st.columns(2)
-        c1.image(mask, caption="Input mask", use_container_width=True)
-        c2.image(mimg, caption=f"{op} (k={ksize}, it={iters})", use_container_width=True)
+        c1.image(mask, caption="Input mask", width='stretch')
+        c2.image(mimg, caption=f"{op} (k={ksize}, it={iters})", width='stretch')
         log_result("4 Morphology", op, f"k={ksize}, it={iters}", "")
 
         st.markdown("### Region-based segmentation")
         labels, count = connected_regions(mimg, min_area=80)
         c1, c2 = st.columns(2)
         c1.image(cv2.applyColorMap((labels * 25 % 255).astype(np.uint8), cv2.COLORMAP_JET),
-                 caption=f"Connected components: {count}", use_container_width=True)
+                 caption=f"Connected components: {count}", width='stretch')
         try:
             ws = watershed_segment(img, segment_foreground(img, "otsu"))
             c2.image(ws, caption="Watershed regions (distance-transform seeds)",
-                     use_container_width=True)
+                     width='stretch')
         except cv2.error as e:
             c2.warning(f"Watershed failed on this image: {e}")
 
@@ -460,7 +460,7 @@ elif key == "segmentation":
         if contours:
             st.image(bgr_to_rgb(draw_contours(img, contours)),
                      caption=f"Contours with area ≥ 100 px: {len(contours)}",
-                     use_container_width=True)
+                     width='stretch')
         log_result("4 Segmentation", "connected components + watershed", "",
                    f"{count} regions, {len(contours)} contours")
 
@@ -496,8 +496,8 @@ elif key == "features":
         wv = tex_df[tex_df.feature.str.startswith("wavelet_")]
         lb = tex_df[tex_df.feature.str.startswith("lbp_")]
         c1, c2 = st.columns(2)
-        c1.dataframe(gl, use_container_width=True, height=260)
-        c2.dataframe(wv, use_container_width=True, height=260)
+        c1.dataframe(gl, width='stretch', height=260)
+        c2.dataframe(wv, width='stretch', height=260)
 
         st.markdown("### LBP histogram (uniform, P=24, R=3)")
         fig, ax = plt.subplots(figsize=(8, 3), constrained_layout=True)
@@ -511,25 +511,25 @@ elif key == "features":
         from skimage.feature import local_binary_pattern
         lbp_map = local_binary_pattern(cv2.resize(gray, (256, 256)), 24, 3, method="uniform")
         c1, c2 = st.columns(2)
-        c1.image(gray, caption="Grayscale (resized view)", use_container_width=True)
+        c1.image(gray, caption="Grayscale (resized view)", width='stretch')
         c2.image((lbp_map / 24 * 255).astype(np.uint8), caption="LBP code map",
-                 use_container_width=True)
+                 width='stretch')
 
         st.markdown("### Colour block")
         cdf = pd.DataFrame(groups["colour"], columns=["feature", "value"])
         c1, c2 = st.columns(2)
-        c1.dataframe(cdf.head(12), use_container_width=True, height=300)
-        c2.dataframe(cdf.tail(12), use_container_width=True, height=300)
+        c1.dataframe(cdf.head(12), width='stretch', height=300)
+        c2.dataframe(cdf.tail(12), width='stretch', height=300)
 
         st.markdown("### Shape block (foreground blob analysis)")
         sdf = pd.DataFrame(groups["shape"], columns=["feature", "value"])
-        st.dataframe(sdf, use_container_width=True, height=240)
+        st.dataframe(sdf, width='stretch', height=240)
 
         st.markdown("### Feature vector overview")
         st.caption("All 96 values in the exact order fed to the classifier.")
         with st.expander("Show full feature vector"):
             st.dataframe(pd.DataFrame({"feature": names, "value": vec}),
-                         use_container_width=True, height=420)
+                         width='stretch', height=420)
         log_result("5 Features", "GLCM+LBP+wavelet+colour+shape", "",
                    f"{len(names)} features")
 
@@ -556,7 +556,7 @@ elif key == "classification":
         c1, c2 = st.columns(2)
         with c1:
             st.image(bgr_to_rgb(img), caption=st.session_state.get("img_name", ""),
-                     use_container_width=True)
+                     width='stretch')
             st.metric("Inference time", f"{res['predict_time_s']*1000:.1f} ms")
         with c2:
             if res["probabilities"]:
@@ -623,10 +623,10 @@ elif key == "evaluation":
         c1, c2 = st.columns(2)
         if os.path.isfile(os.path.join(FIGURES_DIR, "confusion_matrix.png")):
             c1.image(os.path.join(FIGURES_DIR, "confusion_matrix.png"),
-                     caption="Confusion matrix (test set)", use_container_width=True)
+                     caption="Confusion matrix (test set)", width='stretch')
         if os.path.isfile(os.path.join(FIGURES_DIR, "model_comparison.png")):
             c2.image(os.path.join(FIGURES_DIR, "model_comparison.png"),
-                     caption="Baseline comparison", use_container_width=True)
+                     caption="Baseline comparison", width='stretch')
         if os.path.isfile(os.path.join(FIGURES_DIR, "feature_importance.png")):
             st.image(os.path.join(FIGURES_DIR, "feature_importance.png"),
                      caption="Feature importance (texture vs colour vs shape)",
@@ -634,13 +634,13 @@ elif key == "evaluation":
 
         st.markdown("### Per-class report (test set)")
         st.dataframe(pd.DataFrame(metrics["models"][sel]["per_class_report"]).T,
-                     use_container_width=True)
+                     width='stretch')
 
         bench_path = os.path.join(ROOT, "outputs", "efficiency_benchmark.json")
         if os.path.isfile(bench_path):
             bench = json.load(open(bench_path))
             st.markdown("### Computational efficiency (ms / image)")
-            st.dataframe(pd.DataFrame(bench["benchmark"]), use_container_width=True)
+            st.dataframe(pd.DataFrame(bench["benchmark"]), width='stretch')
             fig, ax = plt.subplots(figsize=(8, 4), constrained_layout=True)
             names_b = [r["stage"] for r in bench["benchmark"]]
             vals_b = [r["ms_per_image"] for r in bench["benchmark"]]
@@ -653,7 +653,7 @@ elif key == "evaluation":
             render_fig(fig)
 
             st.markdown("### Enhancement quality (representative image)")
-            st.dataframe(pd.DataFrame(bench["enhancement_quality"]), use_container_width=True)
+            st.dataframe(pd.DataFrame(bench["enhancement_quality"]), width='stretch')
 
         st.markdown("### Limitations")
         st.markdown(open(os.path.join(ROOT, "report", "EVALUATION_REPORT.md")).read().split(
@@ -669,7 +669,7 @@ elif key == "about":
     st.markdown("### Session results")
     log = st.session_state.get("export_log", [])
     if log:
-        st.dataframe(pd.DataFrame(log), use_container_width=True)
+        st.dataframe(pd.DataFrame(log), width='stretch')
         export_log_download()
         if st.button("🗑️ Clear session log"):
             st.session_state["export_log"] = []

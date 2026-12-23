@@ -1,3 +1,4 @@
+
 """Stage 6 entry point - train the texture classifier on the bundled dataset.
 
 Extracts the Stage-5 descriptors for every image in `data/dataset`, trains

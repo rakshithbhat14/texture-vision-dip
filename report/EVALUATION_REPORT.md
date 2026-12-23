@@ -16,15 +16,15 @@ Held-out test set of 80 images (25% stratified split, seed 42):
 | Recall (macro) | 0.950 |
 | F1 (macro) | 0.950 |
 | F1 (weighted) | 0.950 |
-| Inference time | 0.42 ms/image |
+| Inference time | 0.81 ms/image |
 
 ## 2. Baseline comparison (test set during training)
 
 | Model | Accuracy | F1 macro | F1 weighted | Fit time (s) | CV F1 (mean ± std) |
 |---|---|---|---|---|---|
-| random_forest | 0.950 | 0.950 | 0.950 | 0.41 | 0.929 ± 0.029 |
+| random_forest | 0.950 | 0.950 | 0.950 | 0.58 | 0.929 ± 0.029 |
 | knn | 0.925 | 0.927 | 0.927 | 0.00 | 0.929 ± 0.022 |
-| svm | 0.938 | 0.937 | 0.937 | 0.01 | 0.971 ± 0.031 |
+| svm | 0.938 | 0.937 | 0.937 | 0.02 | 0.971 ± 0.031 |
 
 The selected model **random_forest** is saved to `models/texture_classifier.joblib`.
 
@@ -32,15 +32,15 @@ The selected model **random_forest** is saved to `models/texture_classifier.jobl
 
 | Pipeline stage | ms / image |
 |---|---|
-| Feature extraction (Stage 5) | 40.97 |
-| CLAHE (Stage 2) | 4.63 |
-| Non-local means denoise (Stage 2) | 150.86 |
-| FFT spectrum (Stage 3) | 8.70 |
-| JPEG encode q=50 (Stage 3) | 2.73 |
-| Otsu threshold (Stage 4) | 0.27 |
-| Canny edges (Stage 4) | 0.61 |
-| Morphology close (Stage 4) | 0.42 |
-| Foreground segmentation (Stages 2-4) | 0.48 |
+| Feature extraction (Stage 5) | 45.24 |
+| CLAHE (Stage 2) | 2.37 |
+| Non-local means denoise (Stage 2) | 284.93 |
+| FFT spectrum (Stage 3) | 2.90 |
+| JPEG encode q=50 (Stage 3) | 4.34 |
+| Otsu threshold (Stage 4) | 0.13 |
+| Canny edges (Stage 4) | 0.53 |
+| Morphology close (Stage 4) | 0.38 |
+| Foreground segmentation (Stages 2-4) | 0.45 |
 
 ## 4. Enhancement quality (representative texture image)
 

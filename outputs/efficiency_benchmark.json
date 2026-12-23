@@ -2,39 +2,39 @@
   "benchmark": [
     {
       "stage": "Feature extraction (Stage 5)",
-      "ms_per_image": 40.97
+      "ms_per_image": 45.24
     },
     {
       "stage": "CLAHE (Stage 2)",
-      "ms_per_image": 4.63
+      "ms_per_image": 2.37
     },
     {
       "stage": "Non-local means denoise (Stage 2)",
-      "ms_per_image": 150.86
+      "ms_per_image": 284.93
     },
     {
       "stage": "FFT spectrum (Stage 3)",
-      "ms_per_image": 8.7
+      "ms_per_image": 2.9
     },
     {
       "stage": "JPEG encode q=50 (Stage 3)",
-      "ms_per_image": 2.73
+      "ms_per_image": 4.34
     },
     {
       "stage": "Otsu threshold (Stage 4)",
-      "ms_per_image": 0.27
+      "ms_per_image": 0.13
     },
     {
       "stage": "Canny edges (Stage 4)",
-      "ms_per_image": 0.61
+      "ms_per_image": 0.53
     },
     {
       "stage": "Morphology close (Stage 4)",
-      "ms_per_image": 0.42
+      "ms_per_image": 0.38
     },
     {
       "stage": "Foreground segmentation (Stages 2-4)",
-      "ms_per_image": 0.48
+      "ms_per_image": 0.45
     }
   ],
   "enhancement_quality": [
@@ -150,7 +150,7 @@
         "support": 80.0
       }
     },
-    "predict_time_s": 0.03368081799999345,
-    "predict_ms_per_image": 0.42101022499991814
+    "predict_time_s": 0.064860900019994,
+    "predict_ms_per_image": 0.8107612502499251
   }
 }

@@ -154,8 +154,8 @@
           "support": 80.0
         }
       },
-      "predict_time_s": 0.032651287999669876,
-      "fit_time_s": 0.4144945180000832,
+      "predict_time_s": 0.06219739999505691,
+      "fit_time_s": 0.5810057999915443,
       "train_size": 240,
       "test_size": 80,
       "cv_f1_macro_mean": 0.9286147186147187,
@@ -314,8 +314,8 @@
           "support": 80.0
         }
       },
-      "predict_time_s": 0.018518022000080236,
-      "fit_time_s": 0.0012568150000333844,
+      "predict_time_s": 0.049185600015334785,
+      "fit_time_s": 0.002349000016693026,
       "train_size": 240,
       "test_size": 80,
       "cv_f1_macro_mean": 0.9294247419247419,
@@ -474,8 +474,8 @@
           "support": 80.0
         }
       },
-      "predict_time_s": 0.0010846140003195615,
-      "fit_time_s": 0.013704840000173135,
+      "predict_time_s": 0.002158199989935383,
+      "fit_time_s": 0.021350600000005215,
       "train_size": 240,
       "test_size": 80,
       "cv_f1_macro_mean": 0.9709623709623709,
@@ -494,7 +494,7 @@
   ],
   "n_features": 68,
   "n_classes": 8,
-  "train_total_time_s": 3.5019431769997027,
+  "train_total_time_s": 6.189081199991051,
   "feature_names": [
     "glcm_contrast",
     "glcm_dissimilarity",
